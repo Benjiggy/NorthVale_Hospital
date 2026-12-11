@@ -1,12 +1,14 @@
+import { Ambulance, Bone, BriefcaseMedical, Computer, Microscope, Pill, Stethoscope, Syringe } from 'lucide-react'
+
 export const DEPARTMENTS = [
-  { id: 'nursing', name: 'Nursing', icon: '💉', desc: 'The heart of patient care across every ward and unit.', prompt: 'team of nurses at a bright nurses station' },
-  { id: 'medical', name: 'Physicians & Surgeons', icon: '🩺', desc: 'Doctors and surgeons leading diagnosis and treatment.', prompt: 'doctors in white coats discussing a case in a hospital corridor' },
-  { id: 'allied', name: 'Allied Health', icon: '🦴', desc: 'Therapists, technologists and scientists supporting recovery.', prompt: 'physiotherapist helping a patient walk in a rehabilitation gym' },
-  { id: 'diagnostics', name: 'Diagnostics & Lab', icon: '🔬', desc: 'Imaging and laboratory teams who find the answers.', prompt: 'medical laboratory scientist with microscope in a modern lab' },
-  { id: 'pharmacy', name: 'Pharmacy', icon: '💊', desc: 'Safe, effective medication for every patient.', prompt: 'pharmacist checking medication in a hospital pharmacy' },
-  { id: 'emergency', name: 'Emergency Services', icon: '🚑', desc: 'First responders and ED teams, 24/7.', prompt: 'paramedics with ambulance at hospital emergency entrance at dusk' },
-  { id: 'admin', name: 'Administration & IT', icon: '🖥️', desc: 'The people and systems that keep the hospital running.', prompt: 'hospital administration office with staff working on computers' },
-  { id: 'support', name: 'Support Services', icon: '🧹', desc: 'Facilities, food, security and environmental services.', prompt: 'hospital support staff team in uniforms smiling in a clean lobby' },
+  { id: 'nursing', name: 'Nursing', icon: Syringe, desc: 'The heart of patient care across every ward and unit.', prompt: 'team of nurses at a bright nurses station' },
+  { id: 'medical', name: 'Physicians & Surgeons', icon: Stethoscope, desc: 'Doctors and surgeons leading diagnosis and treatment.', prompt: 'doctors in white coats discussing a case in a hospital corridor' },
+  { id: 'allied', name: 'Allied Health', icon: Bone, desc: 'Therapists, technologists and scientists supporting recovery.', prompt: 'physiotherapist helping a patient walk in a rehabilitation gym' },
+  { id: 'diagnostics', name: 'Diagnostics & Lab', icon: Microscope, desc: 'Imaging and laboratory teams who find the answers.', prompt: 'medical laboratory scientist with microscope in a modern lab' },
+  { id: 'pharmacy', name: 'Pharmacy', icon: Pill, desc: 'Safe, effective medication for every patient.', prompt: 'pharmacist checking medication in a hospital pharmacy' },
+  { id: 'emergency', name: 'Emergency Services', icon: Ambulance, desc: 'First responders and ED teams, 24/7.', prompt: 'paramedics with ambulance at hospital emergency entrance at dusk' },
+  { id: 'admin', name: 'Administration & IT', icon: Computer, desc: 'The people and systems that keep the hospital running.', prompt: 'hospital administration office with staff working on computers' },
+  { id: 'support', name: 'Support Services', icon: BriefcaseMedical, desc: 'Facilities, food, security and environmental services.', prompt: 'hospital support staff team in uniforms smiling in a clean lobby' },
 ]
 
 export const JOB_TYPES = ['Full-time', 'Part-time', 'Contract', 'Per diem']

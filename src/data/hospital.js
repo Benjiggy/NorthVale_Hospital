@@ -1,3 +1,5 @@
+import { CalendarDays, GraduationCap, HeartHandshake, HeartPulse, TrendingUp, Wallet } from 'lucide-react'
+
 // Central hospital config — change the name, contact details and branding here.
 export const HOSPITAL = {
   name: 'Northvale General Hospital',
@@ -16,12 +18,12 @@ export const HOSPITAL = {
 }
 
 export const BENEFITS = [
-  { icon: '💰', title: 'Competitive pay', text: 'Market-leading salaries reviewed every year, plus shift differentials and overtime.' },
-  { icon: '🩺', title: 'Full health cover', text: 'Medical, dental and vision for you and your family from day one.' },
-  { icon: '🎓', title: 'Learning budget', text: 'Up to $5,000 a year for courses, certifications and conferences.' },
-  { icon: '🏖️', title: 'Paid time off', text: '25+ days of annual leave, plus public holidays and wellbeing days.' },
-  { icon: '🧘', title: 'Wellbeing support', text: 'Free counselling, on-site gym and quiet rooms on every floor.' },
-  { icon: '🚀', title: 'Clear career paths', text: 'Mentorship programs and internal promotion for over 60% of senior roles.' },
+  { icon: Wallet, title: 'Competitive pay', text: 'Market-leading salaries reviewed every year, plus shift differentials and overtime.' },
+  { icon: HeartPulse, title: 'Full health cover', text: 'Medical, dental and vision for you and your family from day one.' },
+  { icon: GraduationCap, title: 'Learning budget', text: 'Up to $5,000 a year for courses, certifications and conferences.' },
+  { icon: CalendarDays, title: 'Paid time off', text: '25+ days of annual leave, plus public holidays and wellbeing days.' },
+  { icon: HeartHandshake, title: 'Wellbeing support', text: 'Free counselling, on-site gym and quiet rooms on every floor.' },
+  { icon: TrendingUp, title: 'Clear career paths', text: 'Mentorship programs and internal promotion for over 60% of senior roles.' },
 ]
 
 export const TESTIMONIALS = [
