@@ -1,12 +1,16 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { ArrowRight, BedDouble, Clock, Quote, Star, Stethoscope, ThumbsUp, UserRound, UsersRound } from 'lucide-react'
+import { motion } from 'framer-motion'
 import AiImage from '../components/AiImage'
 import JobCard from '../components/JobCard'
+import ScrollReveal from '../components/ScrollReveal'
 import { HOSPITAL, BENEFITS, TESTIMONIALS } from '../data/hospital'
 import { DEPARTMENTS, JOBS } from '../data/jobs'
 
 const STAT_ICONS = [UsersRound, Stethoscope, BedDouble, ThumbsUp]
+const MotionLink = motion.create(Link)
+const MotionButton = motion.button
 
 const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
@@ -74,7 +78,7 @@ export default function Home() {
         />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-24">
-          <div>
+          <ScrollReveal>
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark shadow-sm backdrop-blur">
               <span className="size-1.5 rounded-full bg-brand-primary" aria-hidden="true" />
               {totalOpenings} open {totalOpenings === 1 ? 'position' : 'positions'} across {DEPARTMENTS.length} departments
@@ -114,12 +118,14 @@ export default function Home() {
                   <option key={d.id} value={d.id}>{d.name}</option>
                 ))}
               </select>
-              <button
+              <MotionButton
                 type="submit"
                 className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark ${FOCUS}`}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
               >
                 Search jobs <ArrowRight size={16} aria-hidden="true" />
-              </button>
+              </MotionButton>
             </form>
 
             {/* Quick Filters & Secondary Navigation */}
@@ -127,14 +133,16 @@ export default function Home() {
               <div role="group" aria-label="Popular searches" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:text-sm">
                 <span className="mr-1 font-medium text-slate-600" aria-hidden="true">Popular:</span>
                 {POPULAR_SEARCHES.map(({ label, filters }) => (
-                  <button
+                  <MotionButton
                     key={label}
                     type="button"
                     onClick={() => quickSearch(filters)}
                     className={`rounded-full border border-primary/10 bg-white/80 px-3 py-1.5 transition-colors hover:border-primary/25 hover:text-primary ${FOCUS}`}
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.96 }}
                   >
                     {label}
-                  </button>
+                  </MotionButton>
                 ))}
               </div>
 
@@ -147,9 +155,9 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="relative">
+          <ScrollReveal className="relative" delay={0.12}>
             <div
               aria-hidden="true"
               className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-tr from-brand-soft via-white to-accent opacity-80 blur-2xl"
@@ -170,7 +178,7 @@ export default function Home() {
                 <small className="text-xs text-slate-500">3-minute apply · No cover letter</small>
               </span>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -180,7 +188,7 @@ export default function Home() {
           {HOSPITAL.stats.map((s, i) => {
             const Icon = STAT_ICONS[i] ?? ThumbsUp
             return (
-              <div key={s.label} className="flex items-center gap-3">
+              <ScrollReveal key={s.label} className="flex items-center gap-3" delay={i * 0.05} distance={10}>
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-brand-dark">
                   <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
                 </span>
@@ -188,7 +196,7 @@ export default function Home() {
                   <strong className="text-xl font-bold tabular-nums tracking-tight text-primary sm:text-2xl">{s.value}</strong>
                   <small className="text-xs text-slate-500 sm:text-sm">{s.label}</small>
                 </span>
-              </div>
+              </ScrollReveal>
             )
           })}
         </div>
@@ -211,14 +219,17 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {DEPARTMENTS.map((d) => {
+            {DEPARTMENTS.map((d, i) => {
               const count = openingsByDept[d.id] ?? 0
               const countLabel = count === 1 ? '1 opening' : `${count} openings`
               return (
-                <Link
+                <ScrollReveal key={d.id} className="h-full" delay={Math.min(i * 0.04, 0.24)}>
+                <MotionLink
                   to={`/jobs?dept=${d.id}`}
-                  key={d.id}
-                  className={`group relative flex min-h-48 flex-col rounded-2xl border border-primary/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md motion-reduce:hover:translate-y-0 ${FOCUS}`}
+                  className={`group relative flex min-h-48 h-full flex-col rounded-2xl border border-primary/10 bg-white p-5 transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-md ${FOCUS}`}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
                 >
                   <span
                     className={`absolute right-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
@@ -239,7 +250,8 @@ export default function Home() {
                       aria-hidden="true"
                     />
                   </p>
-                </Link>
+                </MotionLink>
+                </ScrollReveal>
               )
             })}
           </div>
@@ -263,9 +275,12 @@ export default function Home() {
             {featured.map((j) => (
               <JobCard key={j.id} job={j} />
             ))}
-            <Link
+            <MotionLink
               to="/jobs"
-              className={`group flex min-h-72 flex-col justify-between rounded-2xl bg-primary p-6 text-white transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg motion-reduce:hover:translate-y-0 sm:p-7 ${FOCUS_DARK}`}
+              className={`group flex min-h-72 flex-col justify-between rounded-2xl bg-primary p-6 text-white transition-[background-color,box-shadow] hover:bg-brand-dark hover:shadow-lg sm:p-7 ${FOCUS_DARK}`}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.99 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/65">Your next step</p>
@@ -284,7 +299,7 @@ export default function Home() {
                   aria-hidden="true"
                 />
               </span>
-            </Link>
+            </MotionLink>
           </div>
         </div>
       </section>
@@ -301,8 +316,8 @@ export default function Home() {
               We look after the people who look after patients.
             </h2>
             <div className="mt-8 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {BENEFITS.map((b) => (
-                <div key={b.title} className="flex gap-4">
+              {BENEFITS.map((b, i) => (
+                <ScrollReveal key={b.title} className="flex gap-4" delay={Math.min(i * 0.04, 0.2)} distance={10}>
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/10 bg-white text-primary">
                     <b.icon size={21} strokeWidth={1.75} aria-hidden="true" />
                   </span>
@@ -310,7 +325,7 @@ export default function Home() {
                     <h3 className="mb-1 text-sm font-semibold text-primary">{b.title}</h3>
                     <p className="text-sm leading-6 text-slate-600">{b.text}</p>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -329,7 +344,12 @@ export default function Home() {
             {TESTIMONIALS.map((t, i) => {
               const rating = typeof t.rating === 'number' ? t.rating : 5
               return (
-                <figure key={t.name} className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:p-7">
+                <ScrollReveal key={t.name} className="h-full" delay={i * 0.06}>
+                <motion.figure
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                  className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:p-7"
+                >
                   <Quote className="absolute right-5 top-5 text-primary opacity-10" size={48} strokeWidth={1.5} aria-hidden="true" />
                   <div className="mb-4 flex items-center gap-1 text-amber-500">
                     {Array.from({ length: 5 }, (_, star) => (
@@ -347,7 +367,8 @@ export default function Home() {
                       </span>
                     </span>
                   </figcaption>
-                </figure>
+                </motion.figure>
+                </ScrollReveal>
               )
             })}
           </div>
@@ -364,7 +385,7 @@ export default function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-32 left-1/4 size-80 rounded-full bg-white/5 blur-3xl"
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <ScrollReveal className="relative mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Take the next step</p>
           <h2 className="mx-auto max-w-[16ch] text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">
             Ready to make a difference?
@@ -373,20 +394,24 @@ export default function Home() {
             Applications take about 3 minutes. Average response time is 48 hours, and no cover letter is required.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
+            <MotionLink
               to="/apply"
               className={`inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-accent ${FOCUS_DARK}`}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
             >
               Start your application <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link
+            </MotionLink>
+            <MotionLink
               to="/contact"
               className={`inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 ${FOCUS_DARK}`}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
             >
               Talk to a recruiter
-            </Link>
+            </MotionLink>
           </div>
-        </div>
+          </ScrollReveal>
       </section>
     </>
   )

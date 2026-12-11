@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { ArrowRight, Bookmark, BookmarkCheck, UsersRound } from 'lucide-react'
 import { getDept, formatSalary } from '../data/jobs'
+import ScrollReveal from './ScrollReveal'
+
+const MotionLink = motion.create(Link)
 
 const SAVED_KEY = 'hospital-saved-jobs'
 
@@ -57,7 +61,13 @@ export default function JobCard({ job }) {
   }
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:border-primary/20 hover:shadow-md motion-safe:hover:-translate-y-1">
+    <ScrollReveal className="h-full">
+    <motion.article
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ duration: 0.22, ease: 'easeOut' }}
+      className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-primary/20 hover:shadow-md"
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-primary">
@@ -67,26 +77,30 @@ export default function JobCard({ job }) {
             {dept.name}
           </span>
         </div>
-        <button
+        <motion.button
           type="button"
           className={`grid size-9 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-accent hover:text-primary ${FOCUS}`}
           aria-label={`Save ${job.title}`}
           aria-pressed={saved}
           onClick={toggleSaved}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.9 }}
+          transition={{ duration: 0.16 }}
         >
           {saved
             ? <BookmarkCheck size={18} aria-hidden="true" />
             : <Bookmark size={18} aria-hidden="true" />}
-        </button>
+        </motion.button>
       </div>
 
       <h3 className="mt-5 font-display text-xl font-semibold leading-snug tracking-tight text-primary">
-        <Link
+        <MotionLink
           to={`/jobs/${job.id}`}
           className={`transition-colors hover:text-brand-primary ${FOCUS}`}
+          whileHover={{ x: 2 }}
         >
           {job.title}
-        </Link>
+        </MotionLink>
       </h3>
 
       <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
@@ -113,9 +127,11 @@ export default function JobCard({ job }) {
             {job.openings} opening{job.openings === 1 ? '' : 's'}
           </p>
         </div>
-        <Link
+        <MotionLink
           to={`/apply/${job.id}`}
           className={`group/apply inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-brand-dark transition-colors hover:bg-accent ${FOCUS}`}
+          whileHover={{ x: 2 }}
+          whileTap={{ scale: 0.97 }}
         >
           Apply
           <ArrowRight
@@ -123,8 +139,9 @@ export default function JobCard({ job }) {
             className="transition-transform motion-safe:group-hover/apply:translate-x-1"
             aria-hidden="true"
           />
-        </Link>
+        </MotionLink>
       </div>
-    </article>
+    </motion.article>
+    </ScrollReveal>
   )
 }

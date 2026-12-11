@@ -1,3 +1,5 @@
+import ScrollReveal from './ScrollReveal'
+
 /**
  * Shared page header used by every inner page. Keeping the eyebrow, title,
  * description and spacing in one place is what makes the pages feel like a
@@ -25,7 +27,7 @@ export default function PageHeader({
         className="pointer-events-none absolute -left-20 top-16 size-56 rounded-full bg-brand-soft/60 blur-3xl"
       />
 
-      <div
+      <ScrollReveal
         className={`relative mx-auto ${
           narrow ? 'max-w-3xl' : 'max-w-7xl'
         } px-4 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-16 lg:px-8`}
@@ -52,7 +54,7 @@ export default function PageHeader({
         </div>
 
         {children}
-      </div>
+      </ScrollReveal>
     </section>
   )
 }

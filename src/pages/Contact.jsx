@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Check, Clock3, Mail, MapPin, Phone } from 'lucide-react'
 import AiImage from '../components/AiImage'
 import PageHeader from '../components/PageHeader'
+import ScrollReveal from '../components/ScrollReveal'
 import { HOSPITAL } from '../data/hospital'
 
 const TOPICS = [
@@ -111,7 +112,7 @@ export default function Contact() {
       <section className="bg-base">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-12">
-            <div>
+            <ScrollReveal>
               {status === 'success' ? (
                 <div className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8">
                   <div className="grid size-14 place-items-center rounded-full bg-brand-primary/10 text-brand-primary">
@@ -259,7 +260,7 @@ export default function Contact() {
                   </p>
                 </form>
               )}
-            </div>
+            </ScrollReveal>
 
             <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
               <AiImage asset="contact" alt="" className="aspect-[4/3] w-full rounded-2xl" />

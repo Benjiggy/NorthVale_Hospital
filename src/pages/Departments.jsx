@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import AiImage from '../components/AiImage'
 import PageHeader from '../components/PageHeader'
+import ScrollReveal from '../components/ScrollReveal'
 import { DEPARTMENTS, JOBS } from '../data/jobs'
 
 const FOCUS =
@@ -37,7 +39,7 @@ export default function Departments() {
             </div>
           ) : (
             <div className="grid gap-5 md:grid-cols-2">
-              {DEPARTMENTS.map((d) => {
+              {DEPARTMENTS.map((d, i) => {
                 const roles = JOBS.filter((j) => j.department === d.id)
                 const openings = roles.reduce((n, j) => n + j.openings, 0)
                 const visible = roles.slice(0, MAX_ROLES)
@@ -45,10 +47,12 @@ export default function Departments() {
                 const headingId = `dept-${d.id}-name`
 
                 return (
-                  <article
-                    key={d.id}
+                  <ScrollReveal key={d.id} className="h-full" delay={Math.min(i * 0.05, 0.25)}>
+                  <motion.article
                     aria-labelledby={headingId}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm transition-shadow hover:shadow-md"
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
+                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm transition-shadow hover:shadow-md"
                   >
                     <AiImage
                       asset={`dept-${d.id}`}
@@ -119,7 +123,8 @@ export default function Departments() {
                         )}
                       </div>
                     </div>
-                  </article>
+                  </motion.article>
+                  </ScrollReveal>
                 )
               })}
             </div>

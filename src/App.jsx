@@ -1,4 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
@@ -16,7 +17,7 @@ export default function App() {
   const location = useLocation()
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -41,6 +42,6 @@ export default function App() {
         </div>
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   )
 }
