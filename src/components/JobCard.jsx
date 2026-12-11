@@ -6,7 +6,7 @@ import { getDept, formatSalary } from '../data/jobs'
 const SAVED_KEY = 'hospital-saved-jobs'
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 
 function readSaved() {
   try {
@@ -57,19 +57,19 @@ export default function JobCard({ job }) {
   }
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition-[transform,box-shadow] duration-300 hover:shadow-md motion-safe:hover:-translate-y-1">
+    <article className="group flex h-full flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:border-primary/20 hover:shadow-md motion-safe:hover:-translate-y-1">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-brand-primary">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-primary">
             <dept.icon size={18} strokeWidth={1.75} aria-hidden="true" />
           </span>
-          <span className="truncate rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-brand-primary">
+          <span className="truncate rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-dark">
             {dept.name}
           </span>
         </div>
         <button
           type="button"
-          className={`grid size-9 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-accent hover:text-brand-primary ${FOCUS}`}
+          className={`grid size-9 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-accent hover:text-primary ${FOCUS}`}
           aria-label={`Save ${job.title}`}
           aria-pressed={saved}
           onClick={toggleSaved}
@@ -115,7 +115,7 @@ export default function JobCard({ job }) {
         </div>
         <Link
           to={`/apply/${job.id}`}
-          className={`group/apply inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-brand-primary transition-colors hover:bg-accent ${FOCUS}`}
+          className={`group/apply inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-brand-dark transition-colors hover:bg-accent ${FOCUS}`}
         >
           Apply
           <ArrowRight

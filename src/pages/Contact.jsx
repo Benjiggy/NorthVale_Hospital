@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, Clock3, Mail, MapPin, Phone } from 'lucide-react'
 import AiImage from '../components/AiImage'
+import PageHeader from '../components/PageHeader'
 import { HOSPITAL } from '../data/hospital'
 
 const TOPICS = [
@@ -16,7 +17,7 @@ const EMPTY = { name: '', email: '', topic: TOPICS[0], message: '' }
 const MESSAGES_KEY = 'hospital-contact-messages'
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 const INPUT =
   'w-full rounded-lg border border-primary/15 bg-white px-3 py-2.5 text-sm text-slate-800 ' +
   'placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20'
@@ -101,24 +102,18 @@ export default function Contact() {
 
   return (
     <>
-      <section className="border-b border-primary/10 bg-base">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Get in touch</p>
-          <h1 className="font-display text-4xl font-medium tracking-[-0.025em] text-primary sm:text-5xl">
-            Talk to our recruitment team
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            Questions about a role, visas, or what it's like to work here? We're happy to help.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Get in touch"
+        title="Talk to our recruitment team"
+        description="Questions about a role, visas, or what it's like to work here? We're happy to help."
+      />
 
       <section className="bg-base">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-12">
             <div>
               {status === 'success' ? (
-                <div className="rounded-2xl border border-primary/10 bg-white p-6 sm:p-8">
+                <div className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8">
                   <div className="grid size-14 place-items-center rounded-full bg-brand-primary/10 text-brand-primary">
                     <Check size={26} strokeWidth={2.4} aria-hidden="true" />
                   </div>
@@ -166,7 +161,7 @@ export default function Contact() {
                 <form
                   onSubmit={onSubmit}
                   noValidate
-                  className="rounded-2xl border border-primary/10 bg-white p-6 sm:p-8"
+                  className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8"
                 >
                   <h2 className="font-display text-2xl font-medium tracking-tight text-primary sm:text-3xl">
                     Send us a message
@@ -266,9 +261,9 @@ export default function Contact() {
               )}
             </div>
 
-            <aside className="space-y-4">
+            <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
               <AiImage asset="contact" alt="" className="aspect-[4/3] w-full rounded-2xl" />
-              <div className="rounded-2xl border border-primary/10 bg-white p-5">
+              <div className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
                   Contact details
                 </h2>

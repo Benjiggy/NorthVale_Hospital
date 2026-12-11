@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Download, FileText, Trash2 } from 'lucide-react'
+import PageHeader from '../components/PageHeader'
 import { JOBS, getJob } from '../data/jobs'
 import { getApplications, updateApplication, deleteApplication } from '../lib/applications'
 
@@ -16,7 +17,7 @@ const STATUS_TONE = {
 }
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 const INPUT =
   'rounded-lg border border-primary/15 bg-white px-3 py-2.5 text-sm text-slate-800 ' +
   'placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20'
@@ -135,36 +136,33 @@ export default function Applications() {
 
   return (
     <>
-      <section className="border-b border-primary/10 bg-base">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Recruiter dashboard</p>
-          <h1 className="font-display text-4xl font-medium tracking-[-0.025em] text-primary sm:text-5xl">Applications</h1>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-            Review candidates and move them through the hiring pipeline.
-          </p>
-          <p className="mt-4 max-w-2xl rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-800">
-            <strong className="font-semibold">Demo mode.</strong> Applications live in this browser only.
-            This dashboard shows real candidate data if anyone submits a real application — put it behind
-            authentication before deploying.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Recruiter dashboard"
+        title="Applications"
+        description="Review candidates and move them through the hiring pipeline."
+      >
+        <p className="mt-5 max-w-2xl rounded-lg border border-amber-200/80 bg-amber-50/80 px-3.5 py-2.5 text-xs leading-5 text-amber-800">
+          <strong className="font-semibold">Demo mode.</strong> Applications live in this browser only.
+          This dashboard shows real candidate data if anyone submits a real application — put it behind
+          authentication before deploying.
+        </p>
+      </PageHeader>
 
       <section className="bg-base">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <p className="sr-only" role="status">
             {shownCount} of {total} applications shown
             {status ? `, filtered to ${status}` : ''}
           </p>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
             <button
               type="button"
               aria-pressed={status === ''}
               onClick={() => setStatus('')}
               className={`rounded-xl border px-3 py-2 text-left transition-colors ${
                 status === ''
-                  ? 'border-primary bg-primary text-white'
+                  ? 'border-primary bg-primary text-white shadow-sm'
                   : 'border-primary/15 bg-white text-primary hover:border-primary/30 hover:bg-accent'
               } ${FOCUS}`}
             >
@@ -192,8 +190,8 @@ export default function Applications() {
             })}
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <label className="min-w-[220px] flex-1">
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <label className="w-full sm:min-w-[220px] sm:flex-1">
               <span className="sr-only">Search candidates</span>
               <input
                 type="search"
@@ -203,9 +201,9 @@ export default function Applications() {
                 className={`${INPUT} w-full`}
               />
             </label>
-            <label>
+            <label className="w-full sm:w-auto">
               <span className="sr-only">Filter by role</span>
-              <select value={role} onChange={(e) => setRole(e.target.value)} className={INPUT}>
+              <select value={role} onChange={(e) => setRole(e.target.value)} className={`${INPUT} w-full sm:w-auto`}>
                 <option value="">All roles</option>
                 {JOBS.map((j) => <option key={j.id} value={j.id}>{j.title}</option>)}
               </select>
@@ -214,7 +212,7 @@ export default function Applications() {
               type="button"
               onClick={exportCsv}
               disabled={!shownCount}
-              className={`inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS}`}
+              className={`inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-primary/25 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto ${FOCUS}`}
             >
               <Download size={15} aria-hidden="true" /> Export CSV ({shownCount})
             </button>
@@ -230,7 +228,7 @@ export default function Applications() {
           </div>
 
           {total === 0 ? (
-            <div className="mt-6 rounded-2xl border border-primary/10 bg-white p-8 text-center">
+            <div className="mt-6 rounded-2xl border border-primary/10 bg-white p-8 text-center shadow-sm">
               <h2 className="font-display text-xl font-semibold text-primary">No applications yet</h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
                 Submit a test application to see how candidates appear here.
@@ -243,7 +241,7 @@ export default function Applications() {
               </Link>
             </div>
           ) : (
-            <div className="mt-6 overflow-x-auto rounded-2xl border border-primary/10 bg-white">
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-primary/10 bg-white shadow-sm">
               <table className="w-full min-w-[760px] border-collapse text-sm">
                 <caption className="sr-only">Applications</caption>
                 <thead>

@@ -8,9 +8,8 @@ import { DEPARTMENTS, JOBS } from '../data/jobs'
 
 const STAT_ICONS = [UsersRound, Stethoscope, BedDouble, ThumbsUp]
 
-const EYEBROW = 'mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary'
-const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary'
-const FOCUS_OFFSET = `${FOCUS} focus-visible:ring-offset-2`
+const FOCUS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 const FOCUS_DARK = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary'
 
 const POPULAR_SEARCHES = [
@@ -18,6 +17,17 @@ const POPULAR_SEARCHES = [
   { label: 'Pharmacy', filters: { dept: 'pharmacy' } },
   { label: 'Per diem', filters: { type: 'Per diem' } },
 ]
+
+function Eyebrow({ children, className = '' }) {
+  return (
+    <p
+      className={`mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-dark ${className}`}
+    >
+      <span className="size-1.5 rounded-full bg-brand-primary" aria-hidden="true" />
+      {children}
+    </p>
+  )
+}
 
 export default function Home() {
   const navigate = useNavigate()
@@ -53,19 +63,28 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-base">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
+      <section className="relative overflow-hidden bg-base">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-brand-soft/70 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 bottom-0 size-80 rounded-full bg-accent/80 blur-3xl"
+        />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-24">
           <div>
-            <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              <span className="size-2 rounded-full bg-brand-primary" aria-hidden="true" />
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/10 bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-dark shadow-sm backdrop-blur">
+              <span className="size-1.5 rounded-full bg-brand-primary" aria-hidden="true" />
               {totalOpenings} open {totalOpenings === 1 ? 'position' : 'positions'} across {DEPARTMENTS.length} departments
             </p>
 
-            <h1 className="font-display text-4xl font-medium leading-tight tracking-[-0.025em] text-primary sm:text-5xl lg:text-6xl">
+            <h1 className="text-balance font-display text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-primary sm:text-5xl lg:text-6xl">
               Care for your community. <span className="italic text-brand-primary">Grow your career.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               Find meaningful work at {HOSPITAL.name}. Join a team that brings skill, compassion, and reliable care to our community every day.
             </p>
 
@@ -73,7 +92,7 @@ export default function Home() {
             <form
               role="search"
               aria-label="Search open jobs"
-              className="mt-8 flex flex-col gap-2 rounded-2xl border border-primary/10 bg-white p-2.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] focus-within:ring-2 focus-within:ring-brand-primary sm:flex-row sm:items-center"
+              className="mt-8 flex flex-col gap-2 rounded-2xl border border-primary/10 bg-white p-2.5 shadow-md transition focus-within:border-brand-primary/30 focus-within:ring-2 focus-within:ring-brand-primary/20 sm:flex-row sm:items-center"
               onSubmit={search}
             >
               <input
@@ -97,7 +116,7 @@ export default function Home() {
               </select>
               <button
                 type="submit"
-                className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark ${FOCUS_OFFSET}`}
+                className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark ${FOCUS}`}
               >
                 Search jobs <ArrowRight size={16} aria-hidden="true" />
               </button>
@@ -112,7 +131,7 @@ export default function Home() {
                     key={label}
                     type="button"
                     onClick={() => quickSearch(filters)}
-                    className={`rounded-full border border-primary/10 bg-white/75 px-3 py-1.5 transition-colors hover:border-primary/25 hover:text-primary ${FOCUS}`}
+                    className={`rounded-full border border-primary/10 bg-white/80 px-3 py-1.5 transition-colors hover:border-primary/25 hover:text-primary ${FOCUS}`}
                   >
                     {label}
                   </button>
@@ -120,10 +139,10 @@ export default function Home() {
               </div>
 
               <div className="flex items-center gap-4 text-sm font-medium">
-                <Link to="/jobs" className={`inline-flex items-center gap-1 text-primary transition-colors hover:text-brand-primary ${FOCUS}`}>
+                <Link to="/jobs" className={`inline-flex items-center gap-1 py-1 text-primary transition-colors hover:text-brand-primary ${FOCUS}`}>
                   All roles <ArrowRight size={14} aria-hidden="true" />
                 </Link>
-                <Link to="/departments" className={`inline-flex items-center gap-1 text-slate-600 transition-colors hover:text-primary ${FOCUS}`}>
+                <Link to="/departments" className={`inline-flex items-center gap-1 py-1 text-slate-600 transition-colors hover:text-primary ${FOCUS}`}>
                   Teams <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
@@ -131,13 +150,18 @@ export default function Home() {
           </div>
 
           <div className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-tr from-brand-soft via-white to-accent opacity-80 blur-2xl"
+            />
             <AiImage
               asset="hero"
               alt="Our hospital team collaborating in a bright clinical hallway"
               badge={false}
-              className="aspect-[4/3] rounded-3xl shadow-[0_24px_60px_-24px_rgba(15,76,69,0.35)]"
+              priority
+              className="aspect-[4/3] rounded-3xl shadow-xl"
             />
-            <div className="absolute -bottom-4 left-3 flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-4 shadow-xl sm:-bottom-5 sm:-left-6">
+            <div className="absolute -bottom-5 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-3 rounded-xl border border-primary/10 bg-white p-4 shadow-xl sm:-left-6">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-primary">
                 <Clock size={20} aria-hidden="true" />
               </span>
@@ -151,17 +175,17 @@ export default function Home() {
       </section>
 
       {/* Stats Bar */}
-      <section aria-label="Hospital highlights" className="border-y border-primary/10 bg-base">
+      <section aria-label="Hospital highlights" className="border-y border-primary/10 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-7 px-4 py-8 sm:px-6 md:grid-cols-4 md:gap-6 lg:px-8">
           {HOSPITAL.stats.map((s, i) => {
             const Icon = STAT_ICONS[i] ?? ThumbsUp
             return (
               <div key={s.label} className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-brand-primary">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-brand-dark">
                   <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <span className="flex flex-col">
-                  <strong className="text-xl font-bold tabular-nums tracking-tight text-primary">{s.value}</strong>
+                  <strong className="text-xl font-bold tabular-nums tracking-tight text-primary sm:text-2xl">{s.value}</strong>
                   <small className="text-xs text-slate-500 sm:text-sm">{s.label}</small>
                 </span>
               </div>
@@ -175,12 +199,12 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:flex-row sm:items-end">
             <div>
-              <p className={EYEBROW}>Find your team</p>
-              <h2 className="font-display text-3xl font-medium tracking-tight text-primary md:text-4xl">Browse by department</h2>
+              <Eyebrow>Find your team</Eyebrow>
+              <h2 className="text-3xl font-medium tracking-tight text-primary md:text-4xl">Browse by department</h2>
             </div>
             <Link
               to="/departments"
-              className={`inline-flex w-fit items-center gap-2 rounded-full border border-primary/25 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-accent ${FOCUS_OFFSET}`}
+              className={`inline-flex w-fit items-center gap-2 rounded-full border border-primary/25 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-accent ${FOCUS}`}
             >
               All departments <ArrowRight size={16} aria-hidden="true" />
             </Link>
@@ -197,8 +221,8 @@ export default function Home() {
                   className={`group relative flex min-h-48 flex-col rounded-2xl border border-primary/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md motion-reduce:hover:translate-y-0 ${FOCUS}`}
                 >
                   <span
-                    className={`absolute right-4 top-4 rounded-full px-2.5 py-1 text-xs font-medium ${
-                      count > 0 ? 'bg-accent text-slate-700' : 'bg-slate-100 text-slate-500'
+                    className={`absolute right-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      count > 0 ? 'bg-accent text-primary' : 'bg-slate-100 text-slate-500'
                     }`}
                   >
                     {countLabel}
@@ -227,8 +251,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:flex-row sm:items-end">
             <div>
-              <p className={EYEBROW}>Featured</p>
-              <h2 className="font-display text-3xl font-medium tracking-tight text-primary md:text-4xl">Featured opportunities</h2>
+              <Eyebrow>Featured</Eyebrow>
+              <h2 className="text-3xl font-medium tracking-tight text-primary md:text-4xl">Featured opportunities</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-slate-600">
               Join a team where your work makes a difference in the lives of patients and families.
@@ -245,7 +269,7 @@ export default function Home() {
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/65">Your next step</p>
-                <h3 className="mt-4 max-w-[15ch] font-display text-3xl font-medium leading-tight tracking-tight">
+                <h3 className="mt-4 max-w-[15ch] text-3xl font-medium leading-tight tracking-tight text-white">
                   Find the role that fits you.
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-white/75">
@@ -266,14 +290,14 @@ export default function Home() {
       </section>
 
       {/* Benefits */}
-      <section className="bg-accent py-16 sm:py-20 lg:py-24">
+      <section className="bg-accent/70 py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="lg:sticky lg:top-24">
-            <AiImage asset="mentor" alt="Senior clinician mentoring a colleague at our hospital" className="aspect-[4/3] rounded-2xl" />
+            <AiImage asset="mentor" alt="Senior clinician mentoring a colleague at our hospital" className="aspect-[4/3] rounded-2xl shadow-md" />
           </div>
           <div className="py-1 lg:py-5">
-            <p className={EYEBROW}>Why join us</p>
-            <h2 className="max-w-[18ch] font-display text-3xl font-medium leading-tight tracking-tight text-primary md:text-4xl">
+            <Eyebrow>Why join us</Eyebrow>
+            <h2 className="max-w-[18ch] text-3xl font-medium leading-tight tracking-tight text-primary md:text-4xl">
               We look after the people who look after patients.
             </h2>
             <div className="mt-8 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -296,9 +320,9 @@ export default function Home() {
       {/* Testimonials */}
       <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 text-center sm:mb-10">
-            <p className={`${EYEBROW} text-center`}>Our people</p>
-            <h2 className="font-display text-3xl font-medium tracking-tight text-primary md:text-4xl">Hear it from the team</h2>
+          <div className="mb-8 flex flex-col items-center text-center sm:mb-10">
+            <Eyebrow className="justify-center">Our people</Eyebrow>
+            <h2 className="text-3xl font-medium tracking-tight text-primary md:text-4xl">Hear it from the team</h2>
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
@@ -331,10 +355,18 @@ export default function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-primary">
-        <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <section className="relative overflow-hidden bg-primary">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-brand-primary/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 left-1/4 size-80 rounded-full bg-white/5 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Take the next step</p>
-          <h2 className="mx-auto max-w-[16ch] font-display text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">
+          <h2 className="mx-auto max-w-[16ch] text-4xl font-medium leading-tight tracking-tight text-white sm:text-5xl">
             Ready to make a difference?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-white/75">

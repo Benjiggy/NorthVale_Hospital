@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import AiImage from '../components/AiImage'
+import PageHeader from '../components/PageHeader'
 import { DEPARTMENTS, JOBS } from '../data/jobs'
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 const MAX_ROLES = 4
 
 export default function Departments() {
@@ -12,18 +13,11 @@ export default function Departments() {
 
   return (
     <>
-      <section className="border-b border-primary/10 bg-base">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our teams</p>
-          <h1 className="font-display text-4xl font-medium tracking-[-0.025em] text-primary sm:text-5xl">
-            Departments
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            {DEPARTMENTS.length} teams, {totalOpenings} open position{totalOpenings === 1 ? '' : 's'}.
-            Every department plays a part in patient care — find the team where you'll thrive.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Our teams"
+        title="Departments"
+        description={`${DEPARTMENTS.length} teams, ${totalOpenings} open position${totalOpenings === 1 ? '' : 's'}. Every department plays a part in patient care — find the team where you'll thrive.`}
+      />
 
       <section className="bg-base">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -54,7 +48,7 @@ export default function Departments() {
                   <article
                     key={d.id}
                     aria-labelledby={headingId}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white"
+                    className="flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm transition-shadow hover:shadow-md"
                   >
                     <AiImage
                       asset={`dept-${d.id}`}

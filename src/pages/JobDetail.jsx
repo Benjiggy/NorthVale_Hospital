@@ -8,7 +8,7 @@ import { JOBS, getJob, getDept, formatSalary } from '../data/jobs'
 import NotFound from './NotFound'
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 
 const EMPLOYMENT_TYPE = {
   'Full time': 'FULL_TIME',
@@ -96,11 +96,15 @@ export default function JobDetail() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingLd) }}
       />
 
-      <section className="border-b border-primary/10 bg-base">
-        <div className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8">
+      <section className="relative overflow-hidden border-b border-primary/10 bg-gradient-to-b from-accent/70 via-base to-base">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-brand-primary/10 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8">
           <Link
             to={fromJobs}
-            className={`inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-primary ${FOCUS}`}
+            className={`inline-flex items-center gap-2 py-1 text-sm font-medium text-slate-600 transition-colors hover:text-primary ${FOCUS}`}
           >
             <ArrowLeft size={16} aria-hidden="true" /> {backLabel}
           </Link>
@@ -110,16 +114,16 @@ export default function JobDetail() {
               <dept.icon size={13} aria-hidden="true" /> {dept.name}
             </span>
             {posted?.relative && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 px-3 py-1 text-xs font-medium text-slate-600">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white/60 px-3 py-1 text-xs font-medium text-slate-600">
                 <Clock size={13} aria-hidden="true" /> Posted {posted.relative.toLowerCase()}
               </span>
             )}
           </div>
 
-          <h1 className="mt-4 max-w-[22ch] font-display text-4xl font-medium leading-tight tracking-[-0.025em] text-primary sm:text-5xl">
+          <h1 className="mt-4 max-w-[22ch] text-balance font-display text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-primary sm:text-5xl">
             {job.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
             {job.summary}
           </p>
         </div>
@@ -201,7 +205,7 @@ export default function JobDetail() {
             </div>
 
             <aside className="lg:sticky lg:top-24 lg:self-start">
-              <div className="rounded-2xl border border-primary/10 bg-white p-6">
+              <div className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm">
                 <div className="font-display text-3xl font-semibold tracking-tight text-primary">
                   {formatSalary(job.salary)}
                   <span className="ml-1 text-sm font-normal text-slate-500">/ year</span>
@@ -279,8 +283,8 @@ export default function JobDetail() {
       )}
 
       {/* Mobile sticky apply — sits above the footer. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/10 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
-        <div className="flex items-center gap-3">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/10 bg-white/95 px-4 py-3 shadow-[0_-8px_30px_-12px_rgba(14,74,87,0.25)] backdrop-blur supports-[backdrop-filter:blur(0px)]:bg-white/85 lg:hidden">
+        <div className="mx-auto flex max-w-7xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold text-primary">{job.title}</div>
             <div className="text-xs text-slate-500">{formatSalary(job.salary)} / year</div>
@@ -293,7 +297,7 @@ export default function JobDetail() {
           </Link>
         </div>
       </div>
-      <div className="h-20 lg:hidden" aria-hidden="true" />
+      <div className="h-24 lg:hidden" aria-hidden="true" />
     </>
   )
 }

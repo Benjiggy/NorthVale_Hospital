@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowRight, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
+import { RotateCcw, SlidersHorizontal, X } from 'lucide-react'
 import JobCard from '../components/JobCard'
+import PageHeader from '../components/PageHeader'
 import { DEPARTMENTS, JOBS, JOB_TYPES, LEVELS, SHIFTS } from '../data/jobs'
 
 const SORTS = { newest: 'Newest first', salary: 'Highest salary', openings: 'Most openings' }
-const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary'
+const FOCUS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 const FIELD = { dept: 'department', type: 'type', level: 'level', shift: 'shift' }
 
 const deptName = (id) => DEPARTMENTS.find((d) => d.id === id)?.name ?? id
@@ -108,18 +110,14 @@ export default function Jobs() {
 
   return (
     <>
-      <section className="border-b border-primary/10 bg-base">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Careers</p>
-          <h1 className="font-display text-4xl font-medium tracking-[-0.025em] text-primary sm:text-5xl">Open roles</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            {JOBS.length} job roles across {DEPARTMENTS.length} departments. Filter to find yours.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Careers"
+        title="Open roles"
+        description={`${JOBS.length} job roles across ${DEPARTMENTS.length} departments. Filter to find yours.`}
+      />
 
       <section className="bg-base">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-10">
 
             {/* Mobile filter toggle */}
@@ -129,7 +127,7 @@ export default function Jobs() {
                 onClick={() => setFiltersOpen((o) => !o)}
                 aria-expanded={filtersOpen}
                 aria-controls="filters-panel"
-                className={`inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-4 py-2.5 text-sm font-semibold text-primary ${FOCUS}`}
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/25 bg-white px-4 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-accent ${FOCUS}`}
               >
                 <SlidersHorizontal size={15} aria-hidden="true" />
                 {filtersOpen ? 'Hide filters' : 'Filters'}
@@ -144,8 +142,22 @@ export default function Jobs() {
             {/* Filter panel */}
             <aside
               id="filters-panel"
-              className={`${filtersOpen ? 'block' : 'hidden'} self-start rounded-2xl border border-primary/10 bg-white p-5 lg:sticky lg:top-24 lg:block`}
+              className={`${filtersOpen ? 'block' : 'hidden'} self-start rounded-2xl border border-primary/10 bg-white p-5 shadow-sm lg:sticky lg:top-24 lg:block`}
             >
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-primary/10 pb-3">
+                <h2 className="flex items-center gap-2 font-sans text-sm font-semibold text-primary">
+                  <SlidersHorizontal size={15} aria-hidden="true" /> Filters
+                </h2>
+                {activeFilters.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className={`text-xs font-semibold text-brand-dark underline underline-offset-2 hover:text-primary ${FOCUS}`}
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
               <div className="space-y-4">
                 <label className="block text-sm font-medium text-primary">
                   Keyword
@@ -230,6 +242,14 @@ export default function Jobs() {
                     <RotateCcw size={14} aria-hidden="true" /> Clear filters
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen(false)}
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark lg:hidden ${FOCUS}`}
+                >
+                  Show {results.length} {results.length === 1 ? 'role' : 'roles'}
+                </button>
               </div>
             </aside>
 
@@ -244,6 +264,7 @@ export default function Jobs() {
                 >
                   <strong className="font-semibold text-primary tabular-nums">{results.length}</strong>
                   {' '}role{results.length === 1 ? '' : 's'} found
+                  {activeFilters.length > 0 && <span className="text-slate-500"> · filtered</span>}
                 </p>
                 <label className="flex items-center gap-2 text-sm text-slate-600">
                   <span className="hidden sm:inline">Sort by</span>
@@ -314,7 +335,7 @@ export default function Jobs() {
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {results.map((j) => <JobCard key={j.id} job={j} />)}
                 </div>
               )}

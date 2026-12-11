@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AlertCircle, Download, Image as ImageIcon, Save, Sparkles, Trash2, X } from 'lucide-react'
+import PageHeader from '../components/PageHeader'
 import { DEPARTMENTS, JOBS, getJob } from '../data/jobs'
 import { HOSPITAL } from '../data/hospital'
 import { IMAGE_STYLES, POLLINATIONS_KEY, generateImage, toDataUrl } from '../lib/aiImage'
@@ -22,7 +23,7 @@ const COOLDOWN = POLLINATIONS_KEY ? 0 : 46
 const MAX_ITEMS = 24
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 const INPUT =
   'w-full rounded-lg border border-primary/15 bg-white px-3 py-2.5 text-sm text-slate-800 ' +
   'placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20'
@@ -199,19 +200,15 @@ export default function AiStudio() {
 
   return (
     <>
-      <section className="border-b border-primary/10 bg-base">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Recruitment resources</p>
-          <h1 className="font-display text-4xl font-medium tracking-[-0.025em] text-primary sm:text-5xl">AI Image Studio</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-            Generate recruitment images for any job role at {HOSPITAL.short} — for job posts, social media and posters.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Recruitment resources"
+        title="AI Image Studio"
+        description={`Generate recruitment images for any job role at ${HOSPITAL.short} — for job posts, social media and posters.`}
+      />
 
       <section className="bg-base">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[340px_1fr] lg:gap-10 lg:px-8 lg:py-14">
-          <aside className="self-start rounded-2xl border border-primary/10 bg-white p-5 sm:p-6 lg:sticky lg:top-24">
+          <aside className="self-start rounded-2xl border border-primary/10 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
             <div className="space-y-4">
               <label className="block text-sm font-medium text-primary">
                 Job role
@@ -303,11 +300,11 @@ export default function AiStudio() {
             <p className="sr-only" aria-live="polite">{statusMessage}</p>
 
             {items.length === 0 ? (
-              <div className="rounded-2xl border border-primary/10 bg-white p-10 text-center">
+              <div className="rounded-2xl border border-primary/10 bg-white p-10 text-center shadow-sm">
                 <div className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-primary">
                   <ImageIcon size={22} aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-display text-xl font-semibold text-primary">Your generated images will appear here</h3>
+                <h2 className="mt-4 font-display text-xl font-semibold text-primary">Your generated images will appear here</h2>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
                   Pick a job role, a scene and a style, then press Generate. Each image takes about 5–20 seconds.
                 </p>
@@ -315,7 +312,7 @@ export default function AiStudio() {
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {items.map((it) => (
-                  <figure key={it.key} className="overflow-hidden rounded-2xl border border-primary/10 bg-white">
+                  <figure key={it.key} className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm">
                     <div
                       className="relative bg-base"
                       style={{ aspectRatio: `${it.width} / ${it.height}` }}

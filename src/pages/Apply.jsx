@@ -1,6 +1,7 @@
 import { cloneElement, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Briefcase, Check, FileText, X } from 'lucide-react'
+import PageHeader from '../components/PageHeader'
 import { DEPARTMENTS, JOBS, SHIFTS, getJob } from '../data/jobs'
 import { saveApplication } from '../lib/applications'
 
@@ -15,7 +16,7 @@ const INPUT =
   'w-full rounded-lg border border-primary/15 bg-white px-3 py-2.5 text-sm text-slate-800 ' +
   'placeholder:text-slate-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20'
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base'
 
 function FormField({ id, label, required, error, children }) {
   const input = cloneElement(children, {
@@ -176,7 +177,7 @@ export default function Apply() {
     const email = done.email ?? form.email
     return (
       <section className="bg-base py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto grid size-16 place-items-center rounded-full bg-brand-primary/10 text-brand-primary">
             <Check size={30} strokeWidth={2.4} aria-hidden="true" />
           </div>
@@ -191,7 +192,7 @@ export default function Apply() {
             Thank you{firstName ? `, ${firstName}` : ''}. We've received your application for{' '}
             <strong className="text-primary">{role?.title ?? 'the selected role'}</strong>.
           </p>
-          <div className="mt-8 rounded-2xl border border-primary/10 bg-white p-5 text-left">
+          <div className="mt-8 rounded-2xl border border-primary/10 bg-white p-5 text-left shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">What happens next</p>
             <p className="mt-3 text-sm leading-6 text-slate-600">
               A recruiter will review your application and contact you
@@ -224,51 +225,56 @@ export default function Apply() {
 
   return (
     <>
-      <section className="border-b border-primary/10 bg-base">
-        <div className="mx-auto max-w-2xl px-4 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Apply online</p>
-          <h1 className="font-display text-3xl font-medium leading-tight tracking-[-0.025em] text-primary sm:text-4xl">
-            {role ? `Apply: ${role.title}` : 'Start your application'}
-          </h1>
-          <p className="mt-3 text-base leading-7 text-slate-600">
-            Takes about 3 minutes. Fields marked <span className="text-brand-primary">*</span> are required.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        narrow
+        eyebrow="Apply online"
+        title={role ? `Apply: ${role.title}` : 'Start your application'}
+        description={
+          <>
+            Takes about 3 minutes. Fields marked <span className="font-semibold text-brand-dark">*</span> are required.
+          </>
+        }
+      />
 
       <section className="bg-base">
-        <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-          <ol className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Progress">
+        <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+          <ol className="mb-6 grid grid-cols-4 gap-2 sm:gap-3" aria-label="Progress">
             {STEPS.map((s, i) => {
               const state = i === step ? 'active' : i < step ? 'done' : 'upcoming'
               return (
                 <li
                   key={s}
                   aria-current={i === step ? 'step' : undefined}
-                  className="flex items-center gap-2"
+                  className="flex flex-col gap-2"
                 >
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold transition-colors ${
+                        state === 'done'
+                          ? 'bg-brand-primary text-white'
+                          : state === 'active'
+                          ? 'bg-primary text-white'
+                          : 'border border-primary/20 bg-white text-slate-500'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {state === 'done' ? <Check size={13} strokeWidth={2.5} /> : i + 1}
+                    </span>
+                    <span className={`hidden text-sm sm:inline ${state === 'active' ? 'font-semibold text-primary' : 'text-slate-500'}`}>
+                      {s}
+                    </span>
+                  </span>
                   <span
-                    className={`grid size-7 place-items-center rounded-full text-xs font-semibold ${
-                      state === 'done'
-                        ? 'bg-brand-primary text-white'
-                        : state === 'active'
-                        ? 'bg-primary text-white'
-                        : 'border border-primary/20 bg-white text-slate-500'
-                    }`}
                     aria-hidden="true"
-                  >
-                    {state === 'done' ? <Check size={13} strokeWidth={2.5} /> : i + 1}
-                  </span>
-                  <span className={`text-sm ${state === 'active' ? 'font-semibold text-primary' : 'text-slate-500'}`}>
-                    {s}
-                  </span>
+                    className={`h-1 rounded-full transition-colors ${i <= step ? 'bg-brand-primary' : 'bg-primary/10'}`}
+                  />
                 </li>
               )
             })}
           </ol>
 
           <form
-            className="rounded-2xl border border-primary/10 bg-white p-6 sm:p-8"
+            className="rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8"
             onSubmit={handleFormSubmit}
             noValidate
           >
@@ -300,7 +306,7 @@ export default function Apply() {
                       </p>
                       <Link
                         to={`/jobs/${role.id}`}
-                        className={`mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline ${FOCUS}`}
+                        className={`mt-1 inline-flex items-center gap-1 py-1 text-sm font-semibold text-primary hover:underline ${FOCUS}`}
                       >
                         View full description <ArrowRight size={14} aria-hidden="true" />
                       </Link>
@@ -441,8 +447,8 @@ export default function Apply() {
                     .filter((row) => row.value)
                     .map((row) => (
                       <div key={row.label} className="flex justify-between gap-4 px-4 py-3">
-                        <dt className="text-slate-500">{row.label}</dt>
-                        <dd className="text-right font-medium text-primary">{row.value}</dd>
+                        <dt className="shrink-0 text-slate-500">{row.label}</dt>
+                        <dd className="min-w-0 break-words text-right font-medium text-primary">{row.value}</dd>
                       </div>
                     ))}
                 </dl>
