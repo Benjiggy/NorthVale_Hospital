@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
-import { ArrowRight, BedDouble, Quote, Star, Stethoscope, ThumbsUp, UserRound, UsersRound } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ArrowRight, BedDouble, Clock, Quote, Star, Stethoscope, ThumbsUp, UserRound, UsersRound } from 'lucide-react'
 import AiImage from '../components/AiImage'
 import JobCard from '../components/JobCard'
 import { HOSPITAL, BENEFITS, TESTIMONIALS } from '../data/hospital'
@@ -11,13 +11,33 @@ const STAT_ICONS = [UsersRound, Stethoscope, BedDouble, ThumbsUp]
 const EYEBROW = 'mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary'
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary'
 const FOCUS_OFFSET = `${FOCUS} focus-visible:ring-offset-2`
+const FOCUS_DARK = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary'
+
+const POPULAR_SEARCHES = [
+  { label: 'Registered Nurse', filters: { q: 'Registered Nurse' } },
+  { label: 'Pharmacy', filters: { dept: 'pharmacy' } },
+  { label: 'Per diem', filters: { type: 'Per diem' } },
+]
 
 export default function Home() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
   const [dept, setDept] = useState('')
-  const featured = JOBS.filter((j) => j.featured).slice(0, 2)
-  const totalOpenings = JOBS.reduce((n, j) => n + j.openings, 0)
+
+  const { totalOpenings, openingsByDept, featured } = useMemo(() => {
+    const counts = {}
+    let total = 0
+    for (const job of JOBS) {
+      total += job.openings
+      counts[job.department] = (counts[job.department] || 0) + job.openings
+    }
+
+    const featuredJobs = JOBS.filter((j) => j.featured)
+    const fallbackJobs = JOBS.filter((j) => !j.featured)
+    const combined = [...featuredJobs, ...fallbackJobs].slice(0, 2)
+
+    return { totalOpenings: total, openingsByDept: counts, featured: combined }
+  }, [])
 
   const search = (e) => {
     e.preventDefault()
@@ -32,39 +52,32 @@ export default function Home() {
 
   return (
     <>
+      {/* Hero */}
       <section className="bg-base">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div>
             <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
               <span className="size-2 rounded-full bg-brand-primary" aria-hidden="true" />
-              {totalOpenings} open positions across {DEPARTMENTS.length} departments
+              {totalOpenings} open {totalOpenings === 1 ? 'position' : 'positions'} across {DEPARTMENTS.length} departments
             </p>
+
             <h1 className="font-display text-4xl font-medium leading-tight tracking-[-0.025em] text-primary sm:text-5xl lg:text-6xl">
               Care for your community. <span className="italic text-brand-primary">Grow your career.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              Find meaningful work at {HOSPITAL.name}. Join a team that brings skill, compassion and reliable care to our community every day.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-5">
-              <Link
-                to="/jobs"
-                className={`inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark ${FOCUS_OFFSET}`}
-              >
-                Browse open roles <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link
-                to="/departments"
-                className={`inline-flex items-center gap-2 py-2 font-medium text-primary transition-colors hover:text-brand-primary ${FOCUS}`}
-              >
-                Explore teams <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
 
+            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              Find meaningful work at {HOSPITAL.name}. Join a team that brings skill, compassion, and reliable care to our community every day.
+            </p>
+
+            {/* Primary Search Action */}
             <form
+              role="search"
+              aria-label="Search open jobs"
               className="mt-8 flex flex-col gap-2 rounded-2xl border border-primary/10 bg-white p-2.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] focus-within:ring-2 focus-within:ring-brand-primary sm:flex-row sm:items-center"
               onSubmit={search}
             >
               <input
+                type="search"
                 className="min-w-0 flex-1 rounded-xl border-0 bg-transparent px-3 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-0"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
@@ -78,7 +91,9 @@ export default function Home() {
                 aria-label="Department"
               >
                 <option value="">All departments</option>
-                {DEPARTMENTS.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+                {DEPARTMENTS.map((d) => (
+                  <option key={d.id} value={d.id}>{d.name}</option>
+                ))}
               </select>
               <button
                 type="submit"
@@ -88,39 +103,55 @@ export default function Home() {
               </button>
             </form>
 
-            <div role="group" aria-label="Popular searches" className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:text-sm">
-              <span className="mr-1 font-medium text-slate-600" aria-hidden="true">Popular:</span>
-              {[
-                { label: 'Registered Nurse', filters: { q: 'Registered Nurse' } },
-                { label: 'Pharmacy', filters: { dept: 'pharmacy' } },
-                { label: 'Per diem', filters: { type: 'Per diem' } },
-              ].map(({ label, filters }) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => quickSearch(filters)}
-                  className={`rounded-full border border-primary/10 bg-white/75 px-3 py-1.5 transition-colors hover:border-primary/25 hover:text-primary ${FOCUS}`}
-                >
-                  {label}
-                </button>
-              ))}
+            {/* Quick Filters & Secondary Navigation */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+              <div role="group" aria-label="Popular searches" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:text-sm">
+                <span className="mr-1 font-medium text-slate-600" aria-hidden="true">Popular:</span>
+                {POPULAR_SEARCHES.map(({ label, filters }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => quickSearch(filters)}
+                    className={`rounded-full border border-primary/10 bg-white/75 px-3 py-1.5 transition-colors hover:border-primary/25 hover:text-primary ${FOCUS}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-4 text-sm font-medium">
+                <Link to="/jobs" className={`inline-flex items-center gap-1 text-primary transition-colors hover:text-brand-primary ${FOCUS}`}>
+                  All roles <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <Link to="/departments" className={`inline-flex items-center gap-1 text-slate-600 transition-colors hover:text-primary ${FOCUS}`}>
+                  Teams <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
 
           <div className="relative">
-            <AiImage asset="hero" alt="Our hospital team" badge={false} className="aspect-[4/3] rounded-3xl shadow-[0_24px_60px_-24px_rgba(15,76,69,0.35)]" />
-            <div className="absolute -bottom-4 left-3 flex items-center gap-3 rounded-xl bg-white p-4 shadow-xl sm:-bottom-5 sm:-left-6">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-primary"><UsersRound size={20} aria-hidden="true" /></span>
+            <AiImage
+              asset="hero"
+              alt="Our hospital team collaborating in a bright clinical hallway"
+              badge={false}
+              className="aspect-[4/3] rounded-3xl shadow-[0_24px_60px_-24px_rgba(15,76,69,0.35)]"
+            />
+            <div className="absolute -bottom-4 left-3 flex items-center gap-3 rounded-xl border border-primary/10 bg-white p-4 shadow-xl sm:-bottom-5 sm:-left-6">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-primary">
+                <Clock size={20} aria-hidden="true" />
+              </span>
               <span>
-                <strong className="block text-sm font-bold text-primary">{HOSPITAL.stats[0].value} colleagues</strong>
-                <small className="text-xs text-slate-500">Serving our community since {HOSPITAL.founded}</small>
+                <strong className="block text-sm font-bold text-primary">48h average response</strong>
+                <small className="text-xs text-slate-500">3-minute apply · No cover letter</small>
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-primary/10 bg-base">
+      {/* Stats Bar */}
+      <section aria-label="Hospital highlights" className="border-y border-primary/10 bg-base">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-7 px-4 py-8 sm:px-6 md:grid-cols-4 md:gap-6 lg:px-8">
           {HOSPITAL.stats.map((s, i) => {
             const Icon = STAT_ICONS[i] ?? ThumbsUp
@@ -139,6 +170,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Departments */}
       <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:flex-row sm:items-end">
@@ -153,22 +185,35 @@ export default function Home() {
               All departments <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {DEPARTMENTS.map((d) => {
-              const count = JOBS.filter((j) => j.department === d.id).reduce((total, job) => total + job.openings, 0)
+              const count = openingsByDept[d.id] ?? 0
+              const countLabel = count === 1 ? '1 opening' : `${count} openings`
               return (
                 <Link
                   to={`/jobs?dept=${d.id}`}
                   key={d.id}
                   className={`group relative flex min-h-48 flex-col rounded-2xl border border-primary/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md motion-reduce:hover:translate-y-0 ${FOCUS}`}
                 >
-                  <span className="absolute right-4 top-4 rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-slate-600">{count} openings</span>
+                  <span
+                    className={`absolute right-4 top-4 rounded-full px-2.5 py-1 text-xs font-medium ${
+                      count > 0 ? 'bg-accent text-slate-700' : 'bg-slate-100 text-slate-500'
+                    }`}
+                  >
+                    {countLabel}
+                  </span>
                   <span className="mb-6 grid size-11 place-items-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                     <d.icon size={22} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <h3 className="mb-1 pr-2 text-base font-semibold text-primary">{d.name}</h3>
                   <p className="mt-auto text-sm text-slate-500">
-                    Explore open roles <ArrowRight className="ml-1 inline-block transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" size={14} aria-hidden="true" />
+                    Explore open roles{' '}
+                    <ArrowRight
+                      className="ml-1 inline-block transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+                      size={14}
+                      aria-hidden="true"
+                    />
                   </p>
                 </Link>
               )
@@ -177,6 +222,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Featured Opportunities */}
       <section className="bg-base py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:flex-row sm:items-end">
@@ -184,35 +230,52 @@ export default function Home() {
               <p className={EYEBROW}>Featured</p>
               <h2 className="font-display text-3xl font-medium tracking-tight text-primary md:text-4xl">Featured opportunities</h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-slate-600">Join a team where your work makes a difference in the lives of patients and families.</p>
+            <p className="max-w-sm text-sm leading-6 text-slate-600">
+              Join a team where your work makes a difference in the lives of patients and families.
+            </p>
           </div>
+
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {featured.map((j) => <JobCard key={j.id} job={j} />)}
+            {featured.map((j) => (
+              <JobCard key={j.id} job={j} />
+            ))}
             <Link
               to="/jobs"
-              className={`group flex min-h-72 flex-col justify-between rounded-2xl bg-primary p-6 text-white transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg motion-reduce:hover:translate-y-0 sm:p-7 ${FOCUS_OFFSET}`}
+              className={`group flex min-h-72 flex-col justify-between rounded-2xl bg-primary p-6 text-white transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg motion-reduce:hover:translate-y-0 sm:p-7 ${FOCUS_DARK}`}
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/65">Your next step</p>
-                <h3 className="mt-4 max-w-[15ch] font-display text-3xl font-medium leading-tight tracking-tight">Find the role that fits you.</h3>
-                <p className="mt-3 text-sm leading-6 text-white/75">Explore {DEPARTMENTS.length} departments and {totalOpenings} open positions across {HOSPITAL.name}.</p>
+                <h3 className="mt-4 max-w-[15ch] font-display text-3xl font-medium leading-tight tracking-tight">
+                  Find the role that fits you.
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-white/75">
+                  Explore {DEPARTMENTS.length} departments and {totalOpenings} open positions across {HOSPITAL.name}.
+                </p>
               </div>
               <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold">
-                View all open roles <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" size={17} aria-hidden="true" />
+                View all open roles{' '}
+                <ArrowRight
+                  className="transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+                  size={17}
+                  aria-hidden="true"
+                />
               </span>
             </Link>
           </div>
         </div>
       </section>
 
+      {/* Benefits */}
       <section className="bg-accent py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="lg:sticky lg:top-24">
-            <AiImage asset="mentor" alt="Mentoring at our hospital" className="aspect-[4/3] rounded-2xl" />
+            <AiImage asset="mentor" alt="Senior clinician mentoring a colleague at our hospital" className="aspect-[4/3] rounded-2xl" />
           </div>
           <div className="py-1 lg:py-5">
             <p className={EYEBROW}>Why join us</p>
-            <h2 className="max-w-[18ch] font-display text-3xl font-medium leading-tight tracking-tight text-primary md:text-4xl">We look after the people who look after patients.</h2>
+            <h2 className="max-w-[18ch] font-display text-3xl font-medium leading-tight tracking-tight text-primary md:text-4xl">
+              We look after the people who look after patients.
+            </h2>
             <div className="mt-8 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {BENEFITS.map((b) => (
                 <div key={b.title} className="flex gap-4">
@@ -230,12 +293,14 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonials */}
       <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center sm:mb-10">
             <p className={`${EYEBROW} text-center`}>Our people</p>
             <h2 className="font-display text-3xl font-medium tracking-tight text-primary md:text-4xl">Hear it from the team</h2>
           </div>
+
           <div className="grid gap-5 md:grid-cols-3">
             {TESTIMONIALS.map((t, i) => {
               const rating = typeof t.rating === 'number' ? t.rating : 5
@@ -253,7 +318,9 @@ export default function Home() {
                     <AiImage asset={`avatar-${i}`} className="size-12 shrink-0 rounded-full" badge={false} fallbackIcon={UserRound} alt={t.name} />
                     <span>
                       <strong className="block text-sm font-semibold text-primary">{t.name}</strong>
-                      <span className="mt-1 block text-xs text-slate-500">{t.role} <span aria-hidden="true">·</span> {t.years} years</span>
+                      <span className="mt-1 block text-xs text-slate-500">
+                        {t.role} <span aria-hidden="true">·</span> {t.years} {t.years === 1 ? 'year' : 'years'}
+                      </span>
                     </span>
                   </figcaption>
                 </figure>
@@ -263,6 +330,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Final CTA */}
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Take the next step</p>
@@ -275,13 +343,13 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               to="/apply"
-              className={`inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-accent ${FOCUS_OFFSET}`}
+              className={`inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-accent ${FOCUS_DARK}`}
             >
               Start your application <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link
               to="/contact"
-              className={`inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 ${FOCUS}`}
+              className={`inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 ${FOCUS_DARK}`}
             >
               Talk to a recruiter
             </Link>
