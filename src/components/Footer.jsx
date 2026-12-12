@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUp, HeartPulse, LayoutDashboard, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUp, LayoutDashboard, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
 import { HOSPITAL } from '../data/hospital'
 import { DEPARTMENTS } from '../data/jobs'
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary'
-const LINK = `inline-block rounded-sm py-1 text-sm text-white/70 transition-colors hover:text-white ${FOCUS}`
-const HEADING = 'mb-4 font-display text-base font-semibold text-white'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-soft'
+const LINK = `inline-block rounded-sm py-1 text-sm text-slate-600 transition-colors hover:text-primary ${FOCUS}`
+const HEADING = 'mb-4 font-display text-base font-semibold text-primary'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -23,40 +23,35 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-primary text-white/75">
+    <footer className="relative overflow-hidden border-t border-primary/10 bg-gradient-to-b from-brand-soft/70 via-base to-accent/60 text-slate-600">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-24 size-96 rounded-full bg-brand-primary/15 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-24 size-96 rounded-full bg-brand-primary/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 size-72 rounded-full bg-white/5 blur-3xl"
+        className="pointer-events-none absolute -left-24 bottom-0 size-72 rounded-full bg-primary/5 blur-3xl"
       />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-8 gap-y-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:grid-cols-12 lg:px-8 lg:py-16">
         <div className="col-span-2 md:col-span-4 lg:col-span-4">
           <Link
             to="/"
-            className={`inline-flex items-center gap-3 rounded-xl ${FOCUS}`}
+            className={`inline-flex items-center rounded-xl ${FOCUS}`}
             aria-label={`${HOSPITAL.short} careers — home`}
           >
-            <span
-              className="grid size-10 place-items-center rounded-xl bg-brand-primary text-white"
-              aria-hidden="true"
-            >
-              <HeartPulse size={20} strokeWidth={1.8} />
-            </span>
-            <span className="flex flex-col leading-tight">
-              <strong className="text-sm font-bold text-white">{HOSPITAL.short}</strong>
-              <small className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
-                Careers
-              </small>
-            </span>
+            <img
+              src="/ai/logo.png"
+              alt={`${HOSPITAL.name} logo`}
+              className="h-11 w-auto max-w-[220px] rounded-md object-contain sm:h-12 sm:max-w-[240px]"
+              loading="lazy"
+              decoding="async"
+            />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
+          <p className="mt-4 max-w-xs text-sm leading-6 text-slate-600">
             {HOSPITAL.tagline} Serving our community since {HOSPITAL.founded}.
           </p>
-          <p className="mt-3 max-w-xs text-xs leading-5 text-white/50">
+          <p className="mt-3 max-w-xs text-xs leading-5 text-slate-500">
             {HOSPITAL.name} is an equal opportunity employer. We welcome applicants of every background.
           </p>
         </div>
@@ -75,7 +70,7 @@ export default function Footer() {
             ))}
             {remaining > 0 && (
               <li>
-                <Link className={`${LINK} inline-flex items-center gap-1 font-semibold text-white`} to="/departments">
+                <Link className={`${LINK} inline-flex items-center gap-1 font-semibold text-brand-dark`} to="/departments">
                   All departments (+{remaining}) <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </li>
@@ -113,25 +108,25 @@ export default function Footer() {
 
         <div className="col-span-2 md:col-span-1 lg:col-span-2">
           <h2 className={HEADING}>Contact</h2>
-          <ul className="space-y-3 text-sm text-white/70">
+          <ul className="space-y-3 text-sm text-slate-600">
             {HOSPITAL.address && (
               <li className="flex items-start gap-2.5">
-                <MapPin size={16} className="mt-1 shrink-0 text-brand-soft" aria-hidden="true" />
+                <MapPin size={16} className="mt-1 shrink-0 text-brand-dark" aria-hidden="true" />
                 <address className="not-italic leading-6">{HOSPITAL.address}</address>
               </li>
             )}
             {HOSPITAL.phone && (
               <li className="flex items-start gap-2.5">
-                <Phone size={16} className="mt-1 shrink-0 text-brand-soft" aria-hidden="true" />
-                <a href={phoneHref} className={`rounded-sm leading-6 transition-colors hover:text-white ${FOCUS}`}>
+                <Phone size={16} className="mt-1 shrink-0 text-brand-dark" aria-hidden="true" />
+                <a href={phoneHref} className={`rounded-sm leading-6 transition-colors hover:text-primary ${FOCUS}`}>
                   {HOSPITAL.phone}
                 </a>
               </li>
             )}
             {HOSPITAL.email && (
               <li className="flex items-start gap-2.5">
-                <Mail size={16} className="mt-1 shrink-0 text-brand-soft" aria-hidden="true" />
-                <a href={emailHref} className={`break-words rounded-sm leading-6 transition-colors hover:text-white ${FOCUS}`}>
+                <Mail size={16} className="mt-1 shrink-0 text-brand-dark" aria-hidden="true" />
+                <a href={emailHref} className={`break-words rounded-sm leading-6 transition-colors hover:text-primary ${FOCUS}`}>
                   {HOSPITAL.email}
                 </a>
               </li>
@@ -158,7 +153,7 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-3 border-t border-white/10 px-4 py-5 text-xs text-white/50 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-3 border-t border-primary/10 px-4 py-5 text-xs text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <span>
           © {year} {HOSPITAL.name}. All rights reserved.
         </span>
@@ -167,7 +162,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={backToTop}
-            className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 font-semibold text-white/70 transition-colors hover:border-white/30 hover:text-white ${FOCUS}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-white/60 px-3 py-1.5 font-semibold text-primary transition-colors hover:border-primary/25 hover:bg-white ${FOCUS}`}
           >
             Back to top <ArrowUp size={12} aria-hidden="true" />
           </button>

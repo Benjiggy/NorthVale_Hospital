@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import AiImage from '../components/AiImage'
 import JobCard from '../components/JobCard'
 import ScrollReveal from '../components/ScrollReveal'
+import DepartmentDirectory from '../components/DepartmentDirectory'
 import { HOSPITAL, BENEFITS, TESTIMONIALS } from '../data/hospital'
 import { DEPARTMENTS, JOBS } from '../data/jobs'
 
@@ -38,19 +39,17 @@ export default function Home() {
   const [q, setQ] = useState('')
   const [dept, setDept] = useState('')
 
-  const { totalOpenings, openingsByDept, featured } = useMemo(() => {
-    const counts = {}
+  const { totalOpenings, featured } = useMemo(() => {
     let total = 0
     for (const job of JOBS) {
       total += job.openings
-      counts[job.department] = (counts[job.department] || 0) + job.openings
     }
 
     const featuredJobs = JOBS.filter((j) => j.featured)
     const fallbackJobs = JOBS.filter((j) => !j.featured)
     const combined = [...featuredJobs, ...fallbackJobs].slice(0, 2)
 
-    return { totalOpenings: total, openingsByDept: counts, featured: combined }
+    return { totalOpenings: total, featured: combined }
   }, [])
 
   const search = (e) => {
@@ -203,60 +202,7 @@ export default function Home() {
       </section>
 
       {/* Departments */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:flex-row sm:items-end">
-            <div>
-              <Eyebrow>Find your team</Eyebrow>
-              <h2 className="text-3xl font-medium tracking-tight text-primary md:text-4xl">Browse by department</h2>
-            </div>
-            <Link
-              to="/departments"
-              className={`inline-flex w-fit items-center gap-2 rounded-full border border-primary/25 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-accent ${FOCUS}`}
-            >
-              All departments <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {DEPARTMENTS.map((d, i) => {
-              const count = openingsByDept[d.id] ?? 0
-              const countLabel = count === 1 ? '1 opening' : `${count} openings`
-              return (
-                <ScrollReveal key={d.id} className="h-full" delay={Math.min(i * 0.04, 0.24)}>
-                <MotionLink
-                  to={`/jobs?dept=${d.id}`}
-                  className={`group relative flex min-h-48 h-full flex-col rounded-2xl border border-primary/10 bg-white p-5 transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-md ${FOCUS}`}
-                  whileHover={{ y: -3 }}
-                  whileTap={{ scale: 0.99 }}
-                  transition={{ duration: 0.2, ease: 'easeOut' }}
-                >
-                  <span
-                    className={`absolute right-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                      count > 0 ? 'bg-accent text-primary' : 'bg-slate-100 text-slate-500'
-                    }`}
-                  >
-                    {countLabel}
-                  </span>
-                  <span className="mb-6 grid size-11 place-items-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                    <d.icon size={22} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <h3 className="mb-1 pr-2 text-base font-semibold text-primary">{d.name}</h3>
-                  <p className="mt-auto text-sm text-slate-500">
-                    Explore open roles{' '}
-                    <ArrowRight
-                      className="ml-1 inline-block transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
-                      size={14}
-                      aria-hidden="true"
-                    />
-                  </p>
-                </MotionLink>
-                </ScrollReveal>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+      <DepartmentDirectory />
 
       {/* Featured Opportunities */}
       <section className="bg-base py-16 sm:py-20 lg:py-24">

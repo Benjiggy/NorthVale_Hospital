@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowRight, HeartPulse, LayoutDashboard, Menu, Sparkles, X } from 'lucide-react'
+import { ArrowRight, LayoutDashboard, Menu, Sparkles, X } from 'lucide-react'
 import { HOSPITAL } from '../data/hospital'
 
 const LINKS = [
@@ -74,20 +74,15 @@ export default function Header() {
           to="/"
           onClick={() => setOpen(false)}
           aria-label={`${HOSPITAL.short} careers — home`}
-          className={`inline-flex shrink-0 items-center gap-3 rounded-xl text-primary ${FOCUS}`}
+          className={`inline-flex shrink-0 items-center rounded-xl ${FOCUS}`}
         >
-          <span
-            className="grid size-10 place-items-center rounded-xl bg-brand-primary text-white shadow-sm"
-            aria-hidden="true"
-          >
-            <HeartPulse size={21} strokeWidth={1.8} />
-          </span>
-          <span className="flex flex-col leading-tight">
-            <strong className="text-sm font-bold tracking-tight">{HOSPITAL.short}</strong>
-            <small className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-              Careers
-            </small>
-          </span>
+          <img
+            src="/ai/logo.png"
+            alt={`${HOSPITAL.name} logo`}
+            className="h-10 w-auto max-w-[190px] object-contain sm:h-11 sm:max-w-[220px]"
+            decoding="async"
+            fetchPriority="high"
+          />
         </Link>
 
         {open && (
